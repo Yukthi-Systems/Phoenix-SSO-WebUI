@@ -61,11 +61,12 @@ export function isValidOrigin(origin: string | null | undefined): boolean {
     return true;
   }
 
-  // Dynamically match subdomains of the base domain of the current host
+  // Dynamically match the base domain of the current host and its subdomains
+  // (e.g. https://mailservice25.com and https://webmail.mailservice25.com)
   const baseDomain = getBaseDomain();
   if (baseDomain) {
     const escapedDomain = baseDomain.replace(/\./g, '\\.');
-    const dynamicPattern = new RegExp(`^https:\\/\\/([a-zA-Z0-9-]+\\.)+${escapedDomain}$`);
+    const dynamicPattern = new RegExp(`^https:\\/\\/([a-zA-Z0-9-]+\\.)*${escapedDomain}$`);
     if (dynamicPattern.test(normalized)) {
       return true;
     }
